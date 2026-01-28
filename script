@@ -1,0 +1,32 @@
+let maxContacts = 7;
+
+function addContact() {
+  const container = document.getElementById("contacts");
+  if (container.children.length >= maxContacts) {
+    alert("Max 7 contacts allowed");
+    return;
+  }
+
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <input placeholder="Name">
+    <input placeholder="Phone (+60123456789)">
+    <input placeholder="Code (001-007)">
+  `;
+  container.appendChild(div);
+}
+
+function exportData() {
+  const contacts = [];
+  document.querySelectorAll("#contacts div").forEach(div => {
+    const inputs = div.querySelectorAll("input");
+    contacts.push({
+      name: inputs[0].value,
+      phone: inputs[1].value,
+      code: inputs[2].value
+    });
+  });
+
+  document.getElementById("output").textContent =
+    JSON.stringify(contacts, null, 2);
+}
